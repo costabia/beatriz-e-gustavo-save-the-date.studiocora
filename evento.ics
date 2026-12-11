@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Beatriz e Gustavo//Save the Date//PT-BR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:beatriz-gustavo-2027-04-24@save-the-date
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270424T160000
+DTEND;TZID=America/Sao_Paulo:20270424T220000
+SUMMARY:Casamento Beatriz e Gustavo
+LOCATION:Lagoa Japarana\, Pontal do Ouro\, Vitória - ES
+DESCRIPTION:Save the Date — Beatriz e Gustavo
+END:VEVENT
+END:VCALENDAR

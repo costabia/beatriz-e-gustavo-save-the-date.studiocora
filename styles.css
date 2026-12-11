@@ -1,0 +1,168 @@
+:root {
+  --page-width: min(100vw, 600px);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background: #fdfcfb;
+  margin: 0;
+  overflow: hidden;
+}
+
+button { font: inherit; }
+
+.app {
+  height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.screen {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateY(18px);
+  transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1);
+}
+
+.screen--active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.first-page { background: url('assets/2x/background1.png') center / cover no-repeat; }
+.second-page { background: url('assets/2x/2x/fundonovo@2x.png') center / cover no-repeat; }
+
+.page-content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: min(100svh, 1066px);
+  justify-content: center;
+  position: relative;
+  width: var(--page-width);
+}
+
+.first-content { gap: clamp(50px, 2.1svh, 24px); }
+.second-content { gap: clamp(12px, 2.5svh, 28px); }
+
+.page-content img { display: block; height: auto; }
+
+.monogram { width: clamp(58px, 17vw, 112px); }
+.names--first { width: min(78vw, 435px); }
+.save-date--first { width: min(39vw, 270px); }
+
+.envelope-scene {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin: clamp(6px, 1.5svh, 18px) 0 0;
+  position: relative;
+  width: min(88vw, 520px);
+  z-index: 1;
+}
+
+.lace {
+  height: auto;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  top: 170%;
+  transform: translate(-50%, -50%);
+  width: 132%;
+  filter: drop-shadow(0 2px 4px rgba(110, 105, 105, .22));
+  z-index: 0;
+}
+
+.envelope-button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  width: min(72vw, 450px);
+  z-index: 1;
+}
+
+.envelope { width: 100%; }
+.click-hint { margin-top: clamp(2px, .5svh, 8px); width: min(33vw, 240px); }
+
+.save-date--second {
+  transform: translateY(clamp(-64px, -6svh, -40px));
+  width: min(32vw, 185px);
+}
+.names--second { width: min(74vw, 420px); }
+.event-data {
+  width: min(50vw, 390px);
+}
+
+.address {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1svh, 10px);
+  margin-top: clamp(5px, 1svh, 12px);
+}
+
+.address img:nth-child(1) { width: min(33vw, 250px); }
+.address img:nth-child(2) { width: min(25vw, 140px); }
+.address img:nth-child(3) { width: min(15vw, 105px); }
+
+.calendar-button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  margin-top: clamp(10px, 2svh, 24px);
+  padding: 0;
+  width: min(34vw, 305px);
+}
+
+.calendar-button img { width: 100%; }
+
+.envelope-button:focus-visible,
+.calendar-button:focus-visible { outline: 2px solid #8d8988; outline-offset: 8px; }
+
+.first-page .page-content > *,
+.second-page .page-content > * { animation: rise-in .8s cubic-bezier(.2, .8, .2, 1) both; }
+.first-page .page-content > *:nth-child(2) { animation-delay: .08s; }
+.first-page .page-content > *:nth-child(3) { animation-delay: .16s; }
+.first-page .page-content > *:nth-child(4) { animation-delay: .24s; }
+.first-page .page-content > *:nth-child(5) { animation-delay: .32s; }
+.second-page .page-content > *:nth-child(2) { animation-delay: .08s; }
+.second-page .page-content > *:nth-child(3) { animation-delay: .16s; }
+.second-page .page-content > *:nth-child(4) { animation-delay: .24s; }
+.second-page .page-content > *:nth-child(5) { animation-delay: .32s; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 700px) {
+  .page-content { height: min(100svh, 900px); }
+  .first-content { gap: 38px; }
+  .second-content { gap: 40px; }
+  .first-page .lace { display: none; }
+  .first-page .monogram { width: clamp(46px, 13.6vw, 90px); }
+  .first-page .save-date--first { width: min(39.2vw, 216px); }
+  .first-page .envelope-button { width: min(57.6vw, 344px); }
+  .calendar-button {opacity: 0 !important;}
+  .address {gap: 20px;}
+  .names--second {width: 100%;}
+}
+
+@media (max-height: 700px) {
+  .page-content { transform: scale(.84); }
+}

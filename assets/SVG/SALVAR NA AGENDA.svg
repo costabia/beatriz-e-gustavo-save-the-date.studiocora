@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342.87 103.64">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: 0em;
+      }
+
+      .cls-2 {
+        letter-spacing: -.11em;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #999;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-4 {
+        fill: gray;
+        font-family: Cinzel-Regular, Cinzel;
+        font-size: 26.58px;
+        font-variation-settings: 'wght' 400;
+      }
+
+      .cls-5 {
+        letter-spacing: 0em;
+      }
+
+      .cls-6 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-7 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-8 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-9 {
+        letter-spacing: -.1em;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <g>
+      <text class="cls-4" transform="translate(36.81 62.11)"><tspan x="0" y="0">SA</tspan><tspan class="cls-2" x="31.55" y="0">L</tspan><tspan class="cls-9" x="43.62" y="0">V</tspan><tspan class="cls-5" x="60.5" y="0">AR </tspan><tspan class="cls-8" x="104.07" y="0">N</tspan><tspan x="126.02" y="0">A </tspan><tspan class="cls-6" x="151.59" y="0">A</tspan><tspan class="cls-7" x="169.59" y="0">G</tspan><tspan class="cls-1" x="190.14" y="0">EN</tspan><tspan class="cls-6" x="227.3" y="0">D</tspan><tspan x="247.82" y="0">A</tspan></text>
+      <rect class="cls-3" x=".5" y=".5" width="341.87" height="102.64" rx="51.32" ry="51.32"/>
+    </g>
+  </g>
+</svg>

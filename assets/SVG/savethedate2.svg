@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198.8 30.67">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: gray;
+        font-family: CormorantGaramond-Medium, 'Cormorant Garamond';
+        font-size: 28px;
+        font-weight: 500;
+      }
+
+      .cls-2 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-3 {
+        letter-spacing: -.09em;
+      }
+
+      .cls-4 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-5 {
+        letter-spacing: -.01em;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <text class="cls-1" transform="translate(0 22.75)"><tspan class="cls-5" x="0" y="0">S</tspan><tspan class="cls-3" x="13.58" y="0">A</tspan><tspan class="cls-5" x="30.77" y="0">VE THE </tspan><tspan class="cls-2" x="129.86" y="0">D</tspan><tspan class="cls-4" x="148.68" y="0">A</tspan><tspan class="cls-5" x="166.15" y="0">TE</tspan></text>
+  </g>
+</svg>
