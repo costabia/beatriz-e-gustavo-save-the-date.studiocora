@@ -44,11 +44,6 @@ button { font: inherit; }
 .first-page { background: url('assets/2x/background1.png') center / cover no-repeat; }
 .second-page { background: url('assets/2x/2x/fundonovo@2x.png') center / cover no-repeat; }
 
-@media (max-width: 699px) and (orientation: portrait) {
-  .app { height: 100dvh; }
-  .second-page { background-size: 100% 100%; }
-}
-
 .page-content {
   align-items: center;
   display: flex;
@@ -186,7 +181,8 @@ button { font: inherit; }
   .page-content { transform: scale(.84); }
 }
 
-@media (min-width: 700px) and (max-width: 1376px) and (any-pointer: coarse),
+@media (max-width: 699px) and (orientation: portrait),
+       (min-width: 700px) and (max-width: 1376px) and (any-pointer: coarse),
        (min-width: 700px) and (max-width: 1376px) and (max-aspect-ratio: 3/2) {
   .app { height: 100dvh; }
   .second-page {
@@ -210,6 +206,14 @@ button { font: inherit; }
     right: 0;
     border-image: var(--paper) 0 23% 0 72% fill / 0 10.63dvh 0 0;
   }
+  .second-page::before,
+  .second-page::after {
+    border-image-repeat: round stretch;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1376px) and (any-pointer: coarse),
+       (min-width: 700px) and (max-width: 1376px) and (max-aspect-ratio: 3/2) {
   .second-content { gap: min(3dvh, 32px); }
   .save-date--second { transform: none; }
   .names--second { width: min(55dvh, 100%); }
