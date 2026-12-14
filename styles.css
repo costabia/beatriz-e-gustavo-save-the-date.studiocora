@@ -44,6 +44,11 @@ button { font: inherit; }
 .first-page { background: url('assets/2x/background1.png') center / cover no-repeat; }
 .second-page { background: url('assets/2x/2x/fundonovo@2x.png') center / cover no-repeat; }
 
+@media (max-width: 699px) and (orientation: portrait) {
+  .app { height: 100dvh; }
+  .second-page { background-size: 100% 100%; }
+}
+
 .page-content {
   align-items: center;
   display: flex;
@@ -98,6 +103,20 @@ button { font: inherit; }
 
 .envelope { width: 100%; }
 .click-hint { margin-top: clamp(2px, .5svh, 8px); width: min(33vw, 240px); }
+
+.studio-credit {
+  bottom: max(14px, env(safe-area-inset-bottom));
+  color: rgba(120, 118, 118, .48);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+  letter-spacing: .08em;
+  position: absolute;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.studio-credit:hover,
+.studio-credit:focus-visible { color: rgba(100, 98, 98, .78); }
 
 .save-date--second {
   transform: translateY(clamp(-64px, -6svh, -40px));
@@ -165,4 +184,34 @@ button { font: inherit; }
 
 @media (max-height: 700px) {
   .page-content { transform: scale(.84); }
+}
+
+@media (min-width: 700px) and (max-width: 1376px) and (any-pointer: coarse),
+       (min-width: 700px) and (max-width: 1376px) and (max-aspect-ratio: 3/2) {
+  .app { height: 100dvh; }
+  .second-page {
+    --paper: url('assets/2x/2x/fundonovo@2x.png');
+    background-size: auto 100%;
+    isolation: isolate;
+  }
+  /* Keep the crest and corners proportional. Extend the straight sections only. */
+  .second-page::before,
+  .second-page::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: calc(50% - 9.8dvh);
+    border-image: var(--paper) 0 72% 0 23% fill / 0 0 0 10.63dvh;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .second-page::before { left: 0; }
+  .second-page::after {
+    right: 0;
+    border-image: var(--paper) 0 23% 0 72% fill / 0 10.63dvh 0 0;
+  }
+  .second-content { gap: min(3dvh, 32px); }
+  .save-date--second { transform: none; }
+  .names--second { width: min(55dvh, 100%); }
+  .address { gap: 1dvh; }
 }

@@ -4,14 +4,22 @@ const secondPage = document.querySelector('#second-page');
 function showSecondPage() {
   firstPage.classList.remove('screen--active');
   secondPage.classList.add('screen--active');
-  history.replaceState(null, '', '#detalhes');
+  if (location.hash !== '#detalhes') {
+    history.replaceState(null, '', '#detalhes');
+  }
 }
+
+if (location.hash === '#detalhes') showSecondPage();
 
 firstPage.addEventListener('click', showSecondPage);
 firstPage.addEventListener('touchend', (event) => {
   event.preventDefault();
   showSecondPage();
 }, { passive: false });
+
+const studioCredit = document.querySelector('.studio-credit');
+studioCredit.addEventListener('click', (event) => event.stopPropagation());
+studioCredit.addEventListener('touchend', (event) => event.stopPropagation(), { passive: true });
 
 function addCalendarReminder() {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
