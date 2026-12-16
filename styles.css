@@ -41,7 +41,9 @@ button { font: inherit; }
   transform: none;
 }
 
-.first-page { background: #fdfcfb; }
+.first-page {
+  background: #fdfcfb url('assets/2x/NOVO-FUNDO@2x.png') center / cover no-repeat;
+}
 .second-page { background: url('assets/2x/2x/fundonovo@2x.png') center / cover no-repeat; }
 
 .page-content {
@@ -54,7 +56,7 @@ button { font: inherit; }
   width: var(--page-width);
 }
 
-.first-content { gap: 0; }
+.first-content { gap: 0; height: 100%; max-width: none; width: 100%; }
 .second-content { gap: clamp(12px, 2.5svh, 28px); }
 
 .page-content img { display: block; height: auto; }
@@ -63,16 +65,28 @@ button { font: inherit; }
   background: transparent;
   border: 0;
   cursor: pointer;
-  max-height: 100%;
+  height: 100%;
+  inset: 0;
   padding: 0;
-  width: min(100vw, 46.15svh);
+  position: absolute;
+  width: 100%;
+  z-index: 1;
 }
-.opening-image { max-height: 100svh; width: 100%; }
+.save-date-cover {
+  left: 50%;
+  position: absolute;
+  top: 24%;
+  transform: translateX(-50%);
+  width: min(64vw, 150px);
+  z-index: 2;
+}
 .touch-to-open {
-  bottom: calc(max(7svh, env(safe-area-inset-bottom) + 24px) + 10svh);
+  bottom: max(8svh, env(safe-area-inset-bottom) + 250px);
+  left: 50%;
   pointer-events: none;
   position: absolute;
-  width: min(50vw, 180px);
+  transform: translateX(-50%);
+  width: min(50vw, 150px);
   z-index: 2;
 }
 
@@ -174,6 +188,7 @@ button { font: inherit; }
 .second-page .page-content > *:nth-child(3) { animation-delay: .16s; }
 .second-page .page-content > *:nth-child(4) { animation-delay: .24s; }
 .second-page .page-content > *:nth-child(5) { animation-delay: .32s; }
+.first-page .first-content > * { animation: none; }
 
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(18px) scale(.98); }
