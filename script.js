@@ -4,22 +4,20 @@ const secondPage = document.querySelector('#second-page');
 function showSecondPage() {
   firstPage.classList.remove('screen--active');
   secondPage.classList.add('screen--active');
-  if (location.hash !== '#detalhes') {
-    history.replaceState(null, '', '#detalhes');
-  }
 }
 
-if (location.hash === '#detalhes') showSecondPage();
+// A página de detalhes é um estado temporário: ao recarregar, sempre recomeça
+// pela capa, mesmo que o navegador tenha mantido #detalhes no endereço.
+if (location.hash) {
+  history.replaceState(null, '', `${location.pathname}${location.search}`);
+}
 
-firstPage.addEventListener('click', showSecondPage);
-firstPage.addEventListener('touchend', (event) => {
+const openingImageButton = document.querySelector('.opening-image-button');
+openingImageButton.addEventListener('click', showSecondPage);
+openingImageButton.addEventListener('touchend', (event) => {
   event.preventDefault();
   showSecondPage();
 }, { passive: false });
-
-const studioCredit = document.querySelector('.studio-credit');
-studioCredit.addEventListener('click', (event) => event.stopPropagation());
-studioCredit.addEventListener('touchend', (event) => event.stopPropagation(), { passive: true });
 
 function addCalendarReminder() {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
