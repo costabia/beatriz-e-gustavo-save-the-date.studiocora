@@ -42,7 +42,7 @@ button { font: inherit; }
 }
 
 .first-page {
-  background: #fdfcfb url('assets/2x/NOVO-FUNDO@2x.png') center / cover no-repeat;
+  background: #fdfcfb url('assets/2x/NOVO-FUNDO@2x.png') center / contain no-repeat;
 }
 .second-page { background: url('assets/2x/2x/fundonovo@2x.png') center / cover no-repeat; }
 
@@ -56,7 +56,14 @@ button { font: inherit; }
   width: var(--page-width);
 }
 
-.first-content { gap: 0; height: 100%; max-width: none; width: 100%; }
+.first-content {
+  aspect-ratio: 1774 / 3840;
+  gap: 0;
+  height: auto;
+  max-height: 100svh;
+  max-width: none;
+  width: min(100vw, 46.2svh);
+}
 .second-content { gap: clamp(12px, 2.5svh, 28px); }
 
 .page-content img { display: block; height: auto; }
@@ -81,7 +88,7 @@ button { font: inherit; }
   z-index: 2;
 }
 .touch-to-open {
-  bottom: max(8svh, env(safe-area-inset-bottom) + 250px);
+  bottom: max(8svh, env(safe-area-inset-bottom) + 200px);
   left: 50%;
   pointer-events: none;
   position: absolute;
