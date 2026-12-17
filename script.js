@@ -38,7 +38,7 @@ function addCalendarReminder() {
     'DTSTART;VALUE=DATE:20270424',
     'DTEND;VALUE=DATE:20270425',
     'SUMMARY:Casamento Beatriz e Gustavo',
-    'LOCATION:Lagoa Japarana\\, Pontal do Ouro\\, Vitória - ES',
+    'LOCATION:Vitória - ES',
     'DESCRIPTION:Save the Date — Beatriz e Gustavo',
     'END:VEVENT',
     'END:VCALENDAR',
