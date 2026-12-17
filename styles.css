@@ -82,8 +82,6 @@ button { font: inherit; }
 }
 
 .cover-frame { pointer-events: none; width: 100%; }
-.cover-frame,
-.second-frame { filter: contrast(1.12); }
 .cover-frame--bottom {
   position: relative;
   width: 100%;
