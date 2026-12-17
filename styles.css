@@ -59,12 +59,11 @@ button { font: inherit; }
 }
 
 .first-content {
-  --cover-edge: clamp(48px, 11.75svh, 100px);
-  height: 100%;
-  justify-content: flex-start;
+  height: 100svh;
+  justify-content: space-evenly;
   max-height: none;
   max-width: none;
-  padding: var(--cover-edge) 0;
+  padding: 0;
   width: min(100vw, 600px);
 }
 .second-content {
@@ -76,19 +75,10 @@ button { font: inherit; }
 
 .page-content img { display: block; height: auto; }
 
-.cover-top,
 .cover-center,
 .touch-to-open {
   position: relative;
   z-index: 2;
-}
-
-.cover-top {
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  width: 100%;
 }
 
 .cover-frame { pointer-events: none; width: 100%; }
@@ -97,37 +87,36 @@ button { font: inherit; }
 .second-frame,
 .second-monogram { filter: contrast(1.12); }
 .cover-frame--bottom {
-  bottom: var(--cover-edge);
-  left: 0;
-  position: absolute;
+  position: relative;
   width: 100%;
-  z-index: 1;
+  z-index: 2;
 }
 .cover-save-date {
-  margin-top: clamp(6px, 1svh, 12px);
+  margin: 0 auto;
   width: min(46.4vw, 208px);
 }
 
 .cover-center {
-  align-items: center;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: clamp(8px, 1.5svh, 16px);
-  justify-content: center;
-  min-height: 0;
-  transform: translateY(-10%);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
   width: 100%;
 }
-.cover-monogram { width: min(44.55vw, 19.8svh, 257px); }
+.cover-monogram {
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(46.8vw, 20.8svh, 270px);
+}
 .cover-names { width: min(82vw, 410px); }
 
 .touch-to-open {
   flex: 0 0 auto;
-  margin-top: clamp(8px, 1.5svh, 16px);
+  margin: 0 auto;
   pointer-events: none;
-  transform: translateY(5svh);
-  width: min(39.5vw, 175px);
+  transform: none;
+  width: min(35.5vw, 175px);
 }
 
 .opening-image-button {
@@ -210,7 +199,7 @@ button { font: inherit; }
   z-index: 0;
 }
 .second-frame--top { top: 2.5%; }
-.second-frame--bottom { bottom: -2.5%; }
+.second-frame--bottom { bottom: 1%; }
 .second-monogram {
   left: 50%;
   position: absolute;
@@ -302,7 +291,7 @@ button { font: inherit; }
 
 @media (min-width: 700px) {
   .page-content { height: min(100svh, 900px); }
-  .first-content { gap: 38px; }
+  .first-content { gap: 0; }
   .second-content { gap: 0; }
   .first-page .lace { display: none; }
   .first-page .monogram { width: clamp(46px, 13.6vw, 90px); }
