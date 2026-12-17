@@ -92,6 +92,10 @@ button { font: inherit; }
 }
 
 .cover-frame { pointer-events: none; width: 100%; }
+.cover-frame,
+.cover-monogram,
+.second-frame,
+.second-monogram { filter: contrast(1.12); }
 .cover-frame--bottom {
   bottom: var(--cover-edge);
   left: 0;
@@ -206,13 +210,13 @@ button { font: inherit; }
   z-index: 0;
 }
 .second-frame--top { top: 2.5%; }
-.second-frame--bottom { bottom: 2.5%; }
+.second-frame--bottom { bottom: -2.5%; }
 .second-monogram {
   left: 50%;
   position: absolute;
   top: 15.5%;
   transform: translateX(-50%);
-  width: min(34vw, 155px);
+  width: min(32.3vw, 147px);
 }
 .names--second {
   left: 50%;
