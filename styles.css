@@ -43,6 +43,9 @@ button { font: inherit; }
 
 .first-page {
   background: #fff url('assets/2x/background-paper@2x.png') center / cover no-repeat;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .second-page {
   background: #fff url('assets/2x/background-paper@2x.png') center / cover no-repeat;
@@ -59,7 +62,8 @@ button { font: inherit; }
 }
 
 .first-content {
-  height: 100svh;
+  height: max(100svh, 680px);
+  min-height: 100svh;
   justify-content: space-evenly;
   max-height: none;
   max-width: none;
@@ -173,12 +177,13 @@ button { font: inherit; }
 .studio-credit {
   bottom: max(14px, env(safe-area-inset-bottom));
   color: rgba(120, 118, 118, .48);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 11px;
-  letter-spacing: .08em;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  letter-spacing: .025em;
   position: absolute;
   text-decoration: none;
   transition: color .2s ease;
+  z-index: 6;
 }
 
 .studio-credit:hover,
